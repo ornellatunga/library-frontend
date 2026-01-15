@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library Management System</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f4f4f4; }
+    input, button { padding: 8px; margin: 5px 0; }
+    button { cursor: pointer; }
+    ul { list-style-type: none; padding: 0; }
+    li { background: white; padding: 8px; margin-bottom: 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+<h1>📚 Library Management System</h1>
+
+<input type="text" id="bookInput" placeholder="Enter book title">
+<button id="addBtn">Add Book</button>
+
+<h3>Available Books:</h3>
+<ul id="bookList"></ul>
+
+<script>
+  // Wait for page to load
+  window.onload = function() {
+    const addBtn = document.getElementById("addBtn");
+    const bookInput = document.getElementById("bookInput");
+    const bookList = document.getElementById("bookList");
+
+    addBtn.addEventListener("click", function() {
+      const bookName = bookInput.value.trim();
+
+      if (bookName === "") {
+        alert("Please enter a book name");
+        return;
+      }
+
+      const li = document.createElement("li");
+      li.textContent = bookName;
+      bookList.appendChild(li);
+
+      bookInput.value = "";
+    });
+  };
+</script>
+
+</body>
+</html>
